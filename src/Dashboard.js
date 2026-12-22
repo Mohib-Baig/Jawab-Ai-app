@@ -76,7 +76,7 @@ Auqaat: ${localStorage.getItem('shopHours') || ''}
 Customer ka message: "${chat.message}"
 Sirf jawab likho, mukhtasar aur dostana, zyada se zyada 2-3 chhoti lines. WhatsApp number aur auqaat sirf tab batao jab customer order, rabta ya timing ki baat kare, warna in ka zikr bilkul mat karo. Har jawab mein dukaan ka taaruf bhi mat do. Jo maloomat na ho wo khud se mat banao.`
       const res = await fetch(
-        'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' +
+        'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent?key=' +
           process.env.REACT_APP_GEMINI_API_KEY,
         {
           method: 'POST',
