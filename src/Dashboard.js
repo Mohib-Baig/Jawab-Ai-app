@@ -89,7 +89,7 @@ Sirf jawab likho, mukhtasar aur dostana. Jo maloomat na ho wo khud se mat banao.
         }
       )
       const data = await res.json()
-      const aiText = data.candidates ? data.candidates[0].content.parts[0].text.replaceAll('**', '') : JSON.stringify(data)
+    const aiText = data.candidates ? data.candidates[0].content.parts.map(p => p.text || '').join('').replaceAll('**', '') : JSON.stringify(data)
 setChats(prev => prev.map(c =>
   c.id === chat.id
     ? { ...c, replies: [...c.replies, aiText], status: 'AI ne jawab diya' }
