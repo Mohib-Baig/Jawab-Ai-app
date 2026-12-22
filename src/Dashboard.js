@@ -88,7 +88,7 @@ Sirf jawab likho, mukhtasar aur dostana, zyada se zyada 2-3 chhoti lines. WhatsA
         }
       )
       const data = await res.json()
-    const aiText = data.candidates ? data.candidates[0].content.parts.map(p => p.text || '').join('').replaceAll('**', '') : JSON.stringify(data)
+    const aiText = data.candidates ? data.candidates[0].content.parts.map(p => p.text || '').join('').replaceAll('**', '') : 'Maazrat, abhi jawab nahi de pa raha. Thodi der baad dobara message karein, shukriya!'
 setChats(prev => prev.map(c =>
   c.id === chat.id
     ? { ...c, replies: [...c.replies, aiText], status: 'AI ne jawab diya' }
