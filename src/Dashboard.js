@@ -55,12 +55,13 @@ function deleteOrder(id) { setOrders(prev => prev.filter(o => o.id !== id)) }
     ))
     setReply(chat.id, '')
   }
-
   function addChat() {
   if (!newMessage.trim()) return
-  setChats(prev => [{ id: Date.now(), name: newName.trim() || 'Test Customer', message: newMessage, time: 'Abhi', status: 'Tumhara jawab chahiye', replies: [] }, ...prev])
+  const newChat = { id: Date.now(), name: newName.trim() || 'Test Customer', message: newMessage, time: 'Abhi', status: 'AI jawab bana raha hai', replies: [] }
+  setChats(prev => [newChat, ...prev])
   setNewName('')
   setNewMessage('')
+  generateAiReply(newChat)
 }
   async function generateAiReply(chat) {
     setAiLoading(true)
