@@ -75,9 +75,11 @@ WhatsApp number: ${localStorage.getItem('shopPhone') || ''}
 Auqaat: ${localStorage.getItem('shopHours') || ''}
 Customer ka message: "${chat.message}"
 Sirf jawab likho, mukhtasar aur dostana, zyada se zyada 2-3 chhoti lines. WhatsApp number aur auqaat sirf tab batao jab customer order, rabta ya timing ki baat kare, warna in ka zikr bilkul mat karo. Har jawab mein dukaan ka taaruf bhi mat do. Jo maloomat na ho wo khud se mat banao.`
+          let data = null
+    for (let koshish = 0; koshish < 3; koshish++) {
       const res = await fetch(
         'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=' +
-          process.env.REACT_APP_GEMINI_API_KEY,
+        process.env.REACT_APP_GEMINI_API_KEY,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -87,7 +89,10 @@ Sirf jawab likho, mukhtasar aur dostana, zyada se zyada 2-3 chhoti lines. WhatsA
           }),
         }
       )
-      const data = await res.json()
+      data = await res.json()
+      if (data.candidates) break
+      await new Promise(r => setTimeout(r, 2000))
+    }
     const aiText = data.candidates ? data.candidates[0].content.parts.map(p => p.text || '').join('').replaceAll('**', '') : 'Maazrat, abhi jawab nahi de pa raha. Thodi der baad dobara message karein, shukriya!'
 setChats(prev => prev.map(c =>
   c.id === chat.id
