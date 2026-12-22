@@ -182,7 +182,7 @@ const inputStyle = { width: "100%", maxWidth: "480px", padding: "12px", margin: 
                 <h2>Assalam-o-Alaikum 👋</h2>
                 <p>Aaj tumhari dukaan par kya ho raha hai, ye raha khulasa.</p>
               </div>
-            <button className="add-btn" onClick={() => { const p = (localStorage.getItem('shopPhone') || '').replace(/\D/g, ''); const n = p.startsWith('0') ? '92' + p.slice(1) : p; if (n) window.open('https://wa.me/' + n, '_blank'); else alert('Pehle Settings mein WhatsApp number likho'); }}>+ WhatsApp Joro</button>
+            <button className="add-btn" onClick={() => setPage('settings')}>+ WhatsApp Joro</button>
             </header>
 
             <section className="stats-grid">
